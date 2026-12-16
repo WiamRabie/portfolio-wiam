@@ -1,104 +1,65 @@
-"use client"
+import { HeartPulse, PlayCircle } from "lucide-react"
 
 import { SectionHeading } from "./section-heading"
 import { ScrollReveal } from "./scroll-reveal"
-import { Stethoscope, PlayCircle, Briefcase } from "lucide-react"
+
+const card = "h-full rounded-2xl border border-border/50 bg-card/50 p-6 backdrop-blur-sm"
 
 export function HealthcareBackground() {
   return (
     <section id="healthcare" className="px-6 py-24 md:py-32">
-      <div className="mx-auto max-w-4xl">
+      <div className="mx-auto max-w-6xl">
         <SectionHeading
           label="Background"
           title="Healthcare & Rehabilitation"
-          description="My clinical background strengthens my ability to design realistic, responsible, and impactful AI solutions."
+          description="My clinical background helps me design AI solutions that are realistic, responsible and useful for patients and caregivers."
         />
 
-        <div className="relative mt-12 space-y-8 pl-8 before:absolute before:left-3 before:top-2 before:h-[calc(100%-16px)] before:w-px before:bg-gradient-to-b before:from-primary/40 before:via-secondary/40 before:to-accent/40">
-          
-          {/* Block 1 — Physiotherapy */}
+        <div className="grid gap-6 md:grid-cols-2">
           <ScrollReveal>
-            <div className="group relative">
-              <div className="absolute -left-8 top-1 flex h-7 w-7 items-center justify-center rounded-full bg-primary/20 text-primary ring-2 ring-primary/30 transition-all duration-300 group-hover:scale-110">
-                <Stethoscope size={14} />
-              </div>
-
-              <p className="mb-1 text-xs font-medium uppercase tracking-wider text-primary">
-                2020 – 2023
-              </p>
-              <h3 className="text-base font-semibold text-foreground">
-                Physiotherapy Studies
+            <div className={card}>
+              <h3 className="mb-3 flex items-center gap-2 text-base font-semibold text-foreground">
+                <HeartPulse size={18} className="text-primary" aria-hidden="true" />
+                Why it matters for AI in health
               </h3>
-              <p className="mb-1 text-sm text-secondary">
-                Clinical Internships in Rehabilitation
+              <p className="mb-4 text-sm leading-relaxed text-muted-foreground">
+                Three years of physiotherapy studies, with clinical internships in rehabilitation, gave me first-hand knowledge
+                of patients, clinicians and their workflows.
               </p>
-              <p className="text-sm leading-relaxed text-muted-foreground">
-                Completed a three-year physiotherapy program with multiple clinical internships.
-                This experience developed strong clinical reasoning, communication skills,
-                and a deep understanding of patient-centered workflows.
-              </p>
+              <ul className="space-y-2 text-sm leading-relaxed text-muted-foreground">
+                {[
+                  "I understand real-world clinical constraints before writing a line of code.",
+                  "I can talk with doctors, therapists and non-technical stakeholders in their own terms.",
+                  "I design AI systems that are practical, ethical and centered on the patient.",
+                ].map((t) => (
+                  <li key={t} className="flex gap-2">
+                    <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 rounded-full bg-primary/70" />
+                    <span>{t}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </ScrollReveal>
 
-          {/* Block 2 — Thesis Video (LOCAL • SMALL • PRO) */}
           <ScrollReveal delay={0.1}>
-            <div className="group relative">
-              <div className="absolute -left-8 top-1 flex h-7 w-7 items-center justify-center rounded-full bg-accent/30 text-accent-foreground ring-2 ring-accent/30 transition-all duration-300 group-hover:scale-110">
-                <PlayCircle size={14} />
-              </div>
-
-              <p className="mb-1 text-xs font-medium uppercase tracking-wider text-primary">
-                Thesis Presentation
-              </p>
-              <h3 className="text-base font-semibold text-foreground">
-                Physiotherapy Final Defense (Excerpt)
+            <figure className={card}>
+              <h3 className="mb-3 flex items-center gap-2 text-base font-semibold text-foreground">
+                <PlayCircle size={18} className="text-primary" aria-hidden="true" />
+                Physiotherapy thesis defense (excerpt)
               </h3>
-              <p className="mb-2 text-sm text-secondary">
-                Communication • Structure • Professional presentation
-              </p>
-
-              {/* VIDEO — FULL VIEW, CLEAN & PRO */}
-              <div className="mt-4">
-                <div className="max-w-[420px] rounded-xl border border-border/50 bg-background/80 p-3 shadow-sm">
-                  <video
-                    src="/kine-preview.mp4"
-                    controls
-                    preload="metadata"
-                    playsInline
-                    className="w-full rounded-lg object-contain bg-black"
-                  />
-                </div>
-              </div>
-            
-
-              <p className="mt-3 max-w-[320px] text-xs leading-relaxed text-muted-foreground">
-                Short excerpt from my physiotherapy thesis defense, showcasing clear communication
-                and structured presentation of complex topics.
-              </p>
-            </div>
+              <video
+                src="/kine-preview.mp4"
+                controls
+                preload="metadata"
+                playsInline
+                className="aspect-video w-full rounded-lg bg-black object-contain"
+                aria-label="Excerpt of Wiam Rabie's physiotherapy thesis defense"
+              />
+              <figcaption className="mt-3 text-xs leading-relaxed text-muted-foreground">
+                A short excerpt showing how I structure and present complex topics to an audience.
+              </figcaption>
+            </figure>
           </ScrollReveal>
-
-          {/* Block 3 — Transferable Skills */}
-          <ScrollReveal delay={0.2}>
-            <div className="group relative">
-              <div className="absolute -left-8 top-1 flex h-7 w-7 items-center justify-center rounded-full bg-secondary/20 text-secondary ring-2 ring-secondary/30 transition-all duration-300 group-hover:scale-110">
-                <Briefcase size={14} />
-              </div>
-
-              <p className="mb-1 text-xs font-medium uppercase tracking-wider text-primary">
-                Strength
-              </p>
-              <h3 className="text-base font-semibold text-foreground">
-                Why this matters for AI internships
-              </h3>
-              <p className="text-sm leading-relaxed text-muted-foreground">
-                My healthcare background allows me to understand real-world constraints,
-                communicate effectively with non-technical stakeholders, and design AI systems
-                that are practical, ethical, and user-centered.
-              </p>
-            </div>
-          </ScrollReveal>
-
         </div>
       </div>
     </section>

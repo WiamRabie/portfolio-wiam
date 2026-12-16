@@ -1,50 +1,68 @@
-import React from "react"
-import type { Metadata } from 'next'
-import { Poppins, Inter } from 'next/font/google'
+import type { Metadata, Viewport } from "next"
+import type { ReactNode } from "react"
+import { Poppins } from "next/font/google"
 
-import './globals.css'
+import { SITE_URL } from "@/lib/site"
 
-const _poppins = Poppins({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
-  variable: '--font-poppins',
+import "./globals.css"
+
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-poppins",
+  display: "swap",
 })
 
-const _inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
-})
 
-const title = 'Wiam Rabie | AI & Digital Engineering'
+const title = "Wiam Rabie | AI Engineer — RAG, AI Agents & Digital Health"
 const description =
-  'Portfolio of Wiam Rabie - Digital Engineering & Artificial Intelligence Engineer. Explore projects in AI, computer vision, deep learning, and web development.'
+  "Portfolio of Wiam Rabie, AI engineer based in Fès, Morocco. Applied generative AI (LLM, RAG, AI agents), full-stack development and digital health."
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title,
   description,
+  applicationName: "Wiam Rabie — Portfolio",
+  authors: [{ name: "Wiam Rabie", url: SITE_URL }],
+  keywords: [
+    "Wiam Rabie",
+    "AI Engineer",
+    "Ingénieure IA",
+    "RAG",
+    "LLM",
+    "AI Agents",
+    "FastAPI",
+    "Next.js",
+    "Digital Health",
+    "Fès",
+    "Morocco",
+  ],
+  alternates: { canonical: "/" },
   openGraph: {
     title,
     description,
-    type: 'website',
-    locale: 'en_US',
+    url: "/",
+    siteName: "Wiam Rabie",
+    type: "website",
+    locale: "en_US",
   },
   twitter: {
-    card: 'summary_large_image',
+    card: "summary_large_image",
     title,
     description,
   },
+  robots: { index: true, follow: true },
 }
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
+export const viewport: Viewport = {
+  themeColor: "#110D16",
+  colorScheme: "dark",
+}
+
+export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="en" className="dark">
-      <body className={`${_poppins.variable} ${_inter.variable} font-sans antialiased`}>
-        {children}
-      </body>
+      <body className={`${poppins.variable} font-sans antialiased`}>{children}</body>
     </html>
   )
 }

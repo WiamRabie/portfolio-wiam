@@ -1,9 +1,7 @@
 "use client"
 
-import { useMemo } from "react"
-
-import { motion, useReducedMotion } from "framer-motion"
 import { useEffect, useState } from "react"
+import { motion, useReducedMotion } from "framer-motion"
 
 const CODE_SNIPPETS = [
   "const model = tf.sequential()",
@@ -75,8 +73,10 @@ export function HeroBackground() {
   const prefersReduced = useReducedMotion()
   const [snippets, setSnippets] = useState<ReturnType<typeof generateSnippets>>([])
 
+  // Generated after mount to avoid a hydration mismatch; fewer snippets on small screens to spare mobile GPUs.
   useEffect(() => {
-    setSnippets(generateSnippets(28))
+    const isSmall = window.matchMedia("(max-width: 640px)").matches
+    setSnippets(generateSnippets(isSmall ? 8 : 16))
   }, [])
 
   return (
@@ -142,7 +142,7 @@ export function HeroBackground() {
       )}
 
       {/* Noise overlay */}
-      <svg className="absolute inset-0 h-full w-full opacity-[0.03]">
+      <svg className="absolute inset-0 h-full w-full opacity-[0.03]" aria-hidden="true">
         <filter id="hero-noise">
           <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch" />
           <feColorMatrix type="saturate" values="0" />

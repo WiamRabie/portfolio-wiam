@@ -4,7 +4,7 @@ import { motion } from "framer-motion"
 import { SectionHeading } from "./section-heading"
 import { ScrollReveal } from "./scroll-reveal"
 import {
-  ExternalLink,
+  type LucideIcon,
   Github,
   Link as LinkIcon,
   Bot,
@@ -23,9 +23,9 @@ type Project = {
   title: string
   description: string
   tags: string[]
-  icon: any
+  icon: LucideIcon
   accent: "primary" | "secondary" | "accent"
-  links?: { label: string; href: string; icon: any }[]
+  links?: { label: string; href: string; icon: LucideIcon }[]
 }
 
 const projects: Project[] = [
@@ -39,6 +39,30 @@ const projects: Project[] = [
     links: [
       { label: "GitHub", href: "https://github.com/WiamRabie/skybot", icon: Github },
     ],
+  },
+  {
+    title: "WhatsApp Intelligent Agent (MVP)",
+    description:
+      "Intelligent WhatsApp agent MVP designed to automate customer orders, validate requests, and interact with backend systems using LLMs and structured data.",
+    tags: ["FastAPI", "SQL", "LLMs", "RAG", "Automation"],
+    icon: MessageCircle,
+    accent: "primary",
+  },
+  {
+    title: "Soukar-E — Glucose Tracking App",
+    description:
+      "Full-stack blood glucose tracking app: JWT authentication, client-side OCR to read glucometer values from a photo (no image sent to the server), OpenAI-based glycemic risk analysis with an offline rule-engine fallback, dashboards, and PDF export.",
+    tags: ["Next.js", "TypeScript", "Flask", "PostgreSQL", "OpenAI API", "Docker"],
+    icon: Activity,
+    accent: "accent",
+  },
+  {
+    title: "Medical Imaging — Deep Learning",
+    description:
+      "CNN-based models for Alzheimer’s disease detection on brain MRI and knee osteoarthritis grading on X-rays.",
+    tags: ["CNN", "Deep Learning", "Medical Imaging", "Python"],
+    icon: Stethoscope,
+    accent: "accent",
   },
   {
     title: "Air Quality Analysis — Beijing PM2.5",
@@ -68,14 +92,6 @@ const projects: Project[] = [
     ],
   },
   {
-    title: "WhatsApp Intelligent Agent (MVP)",
-    description:
-      "Intelligent WhatsApp agent MVP designed to automate customer orders, validate requests, and interact with backend systems using LLMs and structured data.",
-    tags: ["FastAPI", "SQL", "LLMs", "RAG", "Automation"],
-    icon: MessageCircle,
-    accent: "primary",
-  },
-  {
     title: "Bank Fraud Detection",
     description:
       "Fraud and anomaly detection system for banking transactions using feature engineering and machine learning techniques.",
@@ -100,29 +116,13 @@ const projects: Project[] = [
     accent: "secondary",
   },
   {
-    title: "Soukar-E — Glucose Tracking App",
-    description:
-      "Full-stack blood glucose tracking app: JWT authentication, client-side OCR to read glucometer values from a photo (no image sent to the server), OpenAI-based glycemic risk analysis with an offline rule-engine fallback, dashboards, and PDF export.",
-    tags: ["Next.js", "TypeScript", "Flask", "PostgreSQL", "OpenAI API", "Docker"],
-    icon: Activity,
-    accent: "accent",
-  },
-  {
-    title: "Healthcare AI (Grouped Projects)",
-    description:
-      "Grouped medical imaging deep learning projects: Alzheimer’s disease detection and knee osteoarthritis detection using CNN-based approaches.",
-    tags: ["CNN", "Deep Learning", "Medical Imaging", "Python"],
-    icon: Stethoscope,
-    accent: "accent",
-  },
-  {
     title: "Corporate Website — GD Scan",
     description:
-      "Static corporate website developed for GD Scan with clean UI structure, responsive design, and well-organized content.",
+      "Responsive corporate website and employee portal built during my internship at GD Scan.",
     tags: ["HTML", "CSS", "JavaScript", "Responsive UI"],
     icon: Building2,
     accent: "primary",
-  },
+  }
 ]
 
 const accentStyles = {
@@ -141,7 +141,7 @@ const accentStyles = {
   accent: {
     bg: "bg-accent/15",
     text: "text-accent",
-    tag: "bg-accent/20 text-accent-foreground",
+    tag: "bg-accent/15 text-accent",
     glow: "from-accent/30 via-accent/10",
   },
 }
@@ -153,68 +153,54 @@ export function Projects() {
         <SectionHeading
           label="Projects"
           title="Featured Work"
-          description="Selected projects in AI, machine learning, healthcare, and web development."
+          description="Selected projects in generative AI, machine learning, digital health and web development."
         />
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {projects.map((project, i) => {
             const style = accentStyles[project.accent]
             return (
-              <ScrollReveal key={project.title} delay={i * 0.1}>
+              <ScrollReveal key={project.title} delay={(i % 3) * 0.08}>
                 <motion.article
-                  tabIndex={0}
-                  aria-label={project.title}
-                  className="group relative flex h-full flex-col rounded-xl border border-border/50 bg-card/50 p-6 backdrop-blur-sm outline-none
-                             focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-                  whileHover={{ y: -6 }}
+                  className="group relative flex h-full flex-col rounded-2xl border border-border/50 bg-card/50 p-6 backdrop-blur-sm transition-colors hover:border-primary/30"
+                  whileHover={{ y: -4 }}
                   transition={{ type: "spring", stiffness: 300, damping: 20 }}
                 >
-                  {/* Visual cover */}
                   <div
-                    className={`mb-4 flex h-32 items-center justify-center rounded-lg bg-gradient-to-br ${style.glow} to-transparent`}
+                    aria-hidden="true"
+                    className={`mb-5 flex h-28 items-center justify-center rounded-xl bg-gradient-to-br ${style.glow} to-transparent`}
                   >
-                    <project.icon size={40} className={style.text} />
+                    <project.icon size={36} className={style.text} />
                   </div>
 
-                  {/* Links (hover) */}
-                  <div className="absolute right-4 top-4 flex gap-2 opacity-0 transition-opacity group-hover:opacity-100">
-                    {project.links?.length ? (
-                      project.links.map((l) => (
+                  <h3 className="mb-2 text-base font-semibold text-foreground">{project.title}</h3>
+                  <p className="mb-4 flex-1 text-sm leading-relaxed text-muted-foreground">{project.description}</p>
+
+                  <ul className="flex flex-wrap gap-1.5" aria-label="Technologies">
+                    {project.tags.map((tag) => (
+                      <li key={tag} className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${style.tag}`}>
+                        {tag}
+                      </li>
+                    ))}
+                  </ul>
+
+                  {project.links?.length ? (
+                    <div className="mt-5 flex flex-wrap gap-2 border-t border-border/50 pt-4">
+                      {project.links.map((l) => (
                         <a
                           key={l.href}
                           href={l.href}
                           target="_blank"
-                          rel="noreferrer"
-                          aria-label={l.label}
-                          className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border/60 bg-card/40 text-muted-foreground hover:text-foreground hover:border-primary/40 transition"
+                          rel="noopener noreferrer"
+                          aria-label={`${l.label} — ${project.title}`}
+                          className="inline-flex items-center gap-1.5 rounded-full border border-border/60 px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
                         >
-                          <l.icon size={16} />
+                          <l.icon size={14} aria-hidden="true" />
+                          {l.label}
                         </a>
-                      ))
-                    ) : (
-                      <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border/60 bg-card/30 text-muted-foreground">
-                        <ExternalLink size={16} />
-                      </span>
-                    )}
-                  </div>
-
-                  <h3 className="mb-2 text-base font-semibold text-foreground">
-                    {project.title}
-                  </h3>
-                  <p className="mb-4 flex-1 text-sm leading-relaxed text-muted-foreground">
-                    {project.description}
-                  </p>
-
-                  <div className="flex flex-wrap gap-1.5">
-                    {project.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${style.tag}`}
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
+                      ))}
+                    </div>
+                  ) : null}
                 </motion.article>
               </ScrollReveal>
             )

@@ -1,5 +1,3 @@
-"use client"
-
 import { SectionHeading } from "./section-heading"
 import { ScrollReveal } from "./scroll-reveal"
 import {
@@ -95,7 +93,7 @@ const skillGroups = [
     ],
   },
   {
-    title: "Healthcare Background (Bonus)",
+    title: "Healthcare Background",
     icon: HeartPulse,
     skills: [
       "Medical Terminology",
@@ -120,26 +118,26 @@ export function Skills() {
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {skillGroups.map((group, i) => (
             <ScrollReveal key={group.title} delay={i * 0.08}>
-              <div className="group h-full rounded-xl border border-border/50 bg-card/50 p-6 backdrop-blur-sm transition-all duration-300 hover:border-primary/30 hover:bg-card/80">
+              <div className="group h-full rounded-2xl border border-border/50 bg-card/50 p-6 backdrop-blur-sm transition-all duration-300 hover:border-primary/30 hover:bg-card/80">
                 <div className="mb-4 flex items-center gap-3">
                   <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10">
-                    <group.icon size={18} className="text-primary" />
+                    <group.icon size={18} className="text-primary" aria-hidden="true" />
                   </div>
                   <h3 className="text-sm font-semibold text-foreground">
                     {group.title}
                   </h3>
                 </div>
 
-                <div className="flex flex-wrap gap-2">
+                <ul className="flex flex-wrap gap-2">
                   {group.skills.map((skill) => (
-                    <span
+                    <li
                       key={skill}
                       className="rounded-full border border-border/50 bg-muted/50 px-3 py-1 text-xs text-muted-foreground transition-colors duration-200 group-hover:border-primary/20 group-hover:text-foreground"
                     >
                       {skill}
-                    </span>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
             </ScrollReveal>
           ))}

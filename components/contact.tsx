@@ -3,11 +3,9 @@
 import { useMemo, useState } from "react"
 import { SectionHeading } from "./section-heading"
 import { ScrollReveal } from "./scroll-reveal"
-import { Mail, Linkedin, Github, Send } from "lucide-react"
+import { Mail, Linkedin, Github, Send, MapPin } from "lucide-react"
 
-const EMAIL = "rabiewiame@gmail.com" 
-const GITHUB_URL = "https://github.com/WiamRabie"
-const LINKEDIN_URL = "https://www.linkedin.com/in/wiam-rabie-64aaa5340/" // ex: "https://www.linkedin.com/in/ton-username/"
+import { EMAIL, GITHUB_URL, LINKEDIN_URL } from "@/lib/site"
 
 export function Contact() {
   const [name, setName] = useState("")
@@ -16,14 +14,14 @@ export function Contact() {
   const [message, setMessage] = useState("")
 
   const mailtoHref = useMemo(() => {
-    const finalSubject = subject?.trim() || "Portfolio contact"
+    const finalSubject = subject.trim() || "Portfolio contact"
     const bodyLines = [
       "Hello Wiam,",
       "",
-      message?.trim() ? message.trim() : "(Your message here)",
+      message.trim(),
       "",
-      `— Name: ${name?.trim() || "(not provided)"}`,
-      `— Email: ${email?.trim() || "(not provided)"}`,
+      `— ${name.trim()}`,
+      email.trim(),
     ]
     const body = bodyLines.join("\n")
     return `mailto:${EMAIL}?subject=${encodeURIComponent(finalSubject)}&body=${encodeURIComponent(body)}`
@@ -35,7 +33,7 @@ export function Contact() {
         <SectionHeading
           label="Contact"
           title="Let's Connect"
-          description="Have a project idea, a question, or just want to say hello? I’d love to hear from you."
+          description="A role, a project or a question about AI in your organization? I’d love to hear from you."
         />
 
         <div className="grid gap-8 lg:grid-cols-5 lg:gap-12">
@@ -52,7 +50,7 @@ export function Contact() {
                     href={`mailto:${EMAIL}`}
                     className="flex items-center gap-3 text-sm text-muted-foreground transition-colors duration-200 hover:text-primary"
                   >
-                    <Mail size={16} className="shrink-0 text-primary" />
+                    <Mail size={16} className="shrink-0 text-primary" aria-hidden="true" />
                     {EMAIL}
                   </a>
 
@@ -62,7 +60,7 @@ export function Contact() {
                     rel="noopener noreferrer"
                     className="flex items-center gap-3 text-sm text-muted-foreground transition-colors duration-200 hover:text-primary"
                   >
-                    <Linkedin size={16} className="shrink-0 text-primary" />
+                    <Linkedin size={16} className="shrink-0 text-primary" aria-hidden="true" />
                     LinkedIn
                   </a>
 
@@ -72,15 +70,18 @@ export function Contact() {
                     rel="noopener noreferrer"
                     className="flex items-center gap-3 text-sm text-muted-foreground transition-colors duration-200 hover:text-primary"
                   >
-                    <Github size={16} className="shrink-0 text-primary" />
+                    <Github size={16} className="shrink-0 text-primary" aria-hidden="true" />
                     GitHub
                   </a>
                 </div>
 
-                <div className="mt-6 rounded-lg border border-border/40 bg-muted/20 p-4 text-xs text-muted-foreground">
-                  <span className="font-medium text-foreground">Pro tip:</span>{" "}
-                  The form opens your email app with a pre-filled message — no backend needed.
-                </div>
+                <p className="mt-6 flex items-center gap-3 text-sm text-muted-foreground">
+                  <MapPin size={16} className="shrink-0 text-primary" aria-hidden="true" />
+                  Fès, Morocco · open to on-site, hybrid and remote roles
+                </p>
+                <p className="mt-6 rounded-lg border border-border/40 bg-muted/20 p-4 text-xs text-muted-foreground">
+                  Sending the form opens your email app with the message ready to go.
+                </p>
               </div>
             </ScrollReveal>
           </div>
@@ -105,11 +106,14 @@ export function Contact() {
                     </label>
                     <input
                       id="name"
+                      name="name"
                       type="text"
+                      autoComplete="name"
+                      required
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Your name"
-                      className="w-full rounded-lg border border-border/50 bg-muted/30 px-4 py-2.5 text-sm text-foreground placeholder-muted-foreground/50 outline-none transition-colors duration-200 focus:border-primary/50 focus:ring-1 focus:ring-primary/25"
+                      className="w-full rounded-lg border border-border/50 bg-muted/30 px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/60 outline-none transition-colors duration-200 focus:border-primary/50 focus:ring-1 focus:ring-primary/25"
                     />
                   </div>
 
@@ -122,11 +126,14 @@ export function Contact() {
                     </label>
                     <input
                       id="email"
+                      name="email"
                       type="email"
+                      autoComplete="email"
+                      required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="your@email.com"
-                      className="w-full rounded-lg border border-border/50 bg-muted/30 px-4 py-2.5 text-sm text-foreground placeholder-muted-foreground/50 outline-none transition-colors duration-200 focus:border-primary/50 focus:ring-1 focus:ring-primary/25"
+                      className="w-full rounded-lg border border-border/50 bg-muted/30 px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/60 outline-none transition-colors duration-200 focus:border-primary/50 focus:ring-1 focus:ring-primary/25"
                     />
                   </div>
                 </div>
@@ -140,11 +147,12 @@ export function Contact() {
                   </label>
                   <input
                     id="subject"
+                    name="subject"
                     type="text"
                     value={subject}
                     onChange={(e) => setSubject(e.target.value)}
                     placeholder="What's this about?"
-                    className="w-full rounded-lg border border-border/50 bg-muted/30 px-4 py-2.5 text-sm text-foreground placeholder-muted-foreground/50 outline-none transition-colors duration-200 focus:border-primary/50 focus:ring-1 focus:ring-primary/25"
+                    className="w-full rounded-lg border border-border/50 bg-muted/30 px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/60 outline-none transition-colors duration-200 focus:border-primary/50 focus:ring-1 focus:ring-primary/25"
                   />
                 </div>
 
@@ -157,11 +165,13 @@ export function Contact() {
                   </label>
                   <textarea
                     id="message"
-                    rows={4}
+                    name="message"
+                    rows={5}
+                    required
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Tell me about your project..."
-                    className="w-full resize-none rounded-lg border border-border/50 bg-muted/30 px-4 py-2.5 text-sm text-foreground placeholder-muted-foreground/50 outline-none transition-colors duration-200 focus:border-primary/50 focus:ring-1 focus:ring-primary/25"
+                    className="w-full resize-y rounded-lg border border-border/50 bg-muted/30 px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/60 outline-none transition-colors duration-200 focus:border-primary/50 focus:ring-1 focus:ring-primary/25"
                   />
                 </div>
 
@@ -169,7 +179,7 @@ export function Contact() {
                   type="submit"
                   className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-2.5 text-sm font-medium text-primary-foreground transition-all duration-300 hover:shadow-lg hover:shadow-primary/25"
                 >
-                  <Send size={14} />
+                  <Send size={14} aria-hidden="true" />
                   Send Message
                 </button>
               </form>
