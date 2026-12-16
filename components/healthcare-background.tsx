@@ -1,4 +1,4 @@
-import { HeartPulse, PlayCircle } from "lucide-react"
+import { HeartPulse } from "lucide-react"
 
 import { SectionHeading } from "./section-heading"
 import { ScrollReveal } from "./scroll-reveal"
@@ -8,14 +8,14 @@ const card = "h-full rounded-2xl border border-border/50 bg-card/50 p-6 backdrop
 export function HealthcareBackground() {
   return (
     <section id="healthcare" className="px-6 py-24 md:py-32">
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto max-w-3xl">
         <SectionHeading
           label="Background"
           title="Healthcare & Rehabilitation"
           description="My clinical background helps me design AI solutions that are realistic, responsible and useful for patients and caregivers."
         />
 
-        <div className="grid gap-6 md:grid-cols-2">
+        <div>
           <ScrollReveal>
             <div className={card}>
               <h3 className="mb-3 flex items-center gap-2 text-base font-semibold text-foreground">
@@ -41,25 +41,6 @@ export function HealthcareBackground() {
             </div>
           </ScrollReveal>
 
-          <ScrollReveal delay={0.1}>
-            <figure className={card}>
-              <h3 className="mb-3 flex items-center gap-2 text-base font-semibold text-foreground">
-                <PlayCircle size={18} className="text-primary" aria-hidden="true" />
-                Physiotherapy thesis defense (excerpt)
-              </h3>
-              <video
-                src="/kine-preview.mp4"
-                controls
-                preload="metadata"
-                playsInline
-                className="aspect-video w-full rounded-lg bg-black object-contain"
-                aria-label="Excerpt of Wiam Rabie's physiotherapy thesis defense"
-              />
-              <figcaption className="mt-3 text-xs leading-relaxed text-muted-foreground">
-                A short excerpt showing how I structure and present complex topics to an audience.
-              </figcaption>
-            </figure>
-          </ScrollReveal>
         </div>
       </div>
     </section>

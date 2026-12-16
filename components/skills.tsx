@@ -17,9 +17,7 @@ const skillGroups = [
     skills: [
       "Deep Learning Fundamentals",
       "CNNs",
-      "3D Medical Imaging",
-      "Medical Image Segmentation",
-      "nnU-Net",
+      "Medical Image Classification (MRI, X-ray)",
       "PyTorch (Training & Inference)",
     ],
   },
@@ -83,7 +81,6 @@ const skillGroups = [
     icon: Code2,
     skills: [
       "Python",
-      "C / C++",
       "SQL",
       "Algorithms & Data Structures",
       "Relational Databases",
