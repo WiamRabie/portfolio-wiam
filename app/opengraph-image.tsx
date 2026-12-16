@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og"
 
-export const alt = "Wiam Rabie — AI & Digital Engineering"
+export const alt = "Wiam Rabie — AI Engineer, RAG & AI Agents"
 export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
 
@@ -15,7 +15,7 @@ export default async function Image() {
           flexDirection: "column",
           alignItems: "flex-start",
           justifyContent: "center",
-          backgroundColor: "#0D070A",
+          backgroundColor: "#110D16",
           padding: "80px",
         }}
       >
@@ -27,11 +27,11 @@ export default async function Image() {
             fontSize: 22,
             letterSpacing: 4,
             textTransform: "uppercase",
-            color: "#FF3388",
+            color: "#F0C1E1",
             marginBottom: 28,
           }}
         >
-          AI Engineering · Casablanca
+          AI Engineer · Fès, Morocco
         </div>
         <div
           style={{
@@ -48,7 +48,7 @@ export default async function Image() {
           style={{
             display: "flex",
             fontSize: 32,
-            color: "#B968F3",
+            color: "#CB9DF0",
             marginBottom: 32,
           }}
         >
@@ -62,7 +62,7 @@ export default async function Image() {
             maxWidth: 900,
           }}
         >
-          AI engineer building production LLM systems — with a clinical background in digital health.
+          Production-ready LLM systems, RAG pipelines and AI agents — with a clinical background in digital health.
         </div>
       </div>
     ),

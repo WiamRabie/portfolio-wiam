@@ -1,63 +1,80 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { motion, AnimatePresence } from "framer-motion"
+import { useReducedMotion } from "framer-motion"
 
 interface TypewriterProps {
   words: string[]
   className?: string
 }
 
+const TYPE_MS = 70
+const DELETE_MS = 35
+const HOLD_MS = 1800
+
+type Phase = "typing" | "holding" | "deleting"
+
+/**
+ * Types, holds, then deletes each word in turn.
+ * Every step schedules exactly one timeout that the effect cleans up,
+ * so no timer survives an unmount or a word change.
+ */
 export function Typewriter({ words, className = "" }: TypewriterProps) {
+  const reduceMotion = useReducedMotion()
   const [index, setIndex] = useState(0)
-  const [displayed, setDisplayed] = useState("")
-  const [isDeleting, setIsDeleting] = useState(false)
+  const [length, setLength] = useState(0)
+  const [phase, setPhase] = useState<Phase>("typing")
+
+  const current = words[index % words.length] ?? ""
 
   useEffect(() => {
-    const current = words[index]
+    if (reduceMotion || words.length === 0) return
 
-    const timeout = setTimeout(
-      () => {
-        if (!isDeleting) {
-          setDisplayed(current.slice(0, displayed.length + 1))
-          if (displayed.length + 1 === current.length) {
-            setTimeout(() => setIsDeleting(true), 1800)
-          }
+    let delay = TYPE_MS
+    let step: () => void
+
+    if (phase === "typing") {
+      step = () => (length < current.length ? setLength(length + 1) : setPhase("holding"))
+    } else if (phase === "holding") {
+      delay = HOLD_MS
+      step = () => setPhase("deleting")
+    } else {
+      delay = DELETE_MS
+      step = () => {
+        if (length > 0) {
+          setLength(length - 1)
         } else {
-          setDisplayed(current.slice(0, displayed.length - 1))
-          if (displayed.length - 1 === 0) {
-            setIsDeleting(false)
-            setIndex((prev) => (prev + 1) % words.length)
-          }
+          setIndex((i) => (i + 1) % words.length)
+          setPhase("typing")
         }
-      },
-      isDeleting ? 40 : 80,
-    )
+      }
+    }
 
-    return () => clearTimeout(timeout)
-  }, [displayed, isDeleting, index, words])
+    const id = window.setTimeout(step, delay)
+    return () => window.clearTimeout(id)
+  }, [phase, length, current, words.length, reduceMotion])
+
+  // Screen readers get the full list once instead of a stream of letters.
+  const srText = words.join(", ")
+
+  if (reduceMotion) {
+    return (
+      <span className={className}>
+        {current}
+        <span className="sr-only">{srText}</span>
+      </span>
+    )
+  }
 
   return (
     <span className={className}>
-      <AnimatePresence mode="popLayout">
-        {displayed.split("").map((char, i) => (
-          <motion.span
-            key={`${index}-${i}-${char}`}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.1 }}
-          >
-            {char}
-          </motion.span>
-        ))}
-      </AnimatePresence>
-      <motion.span
-        animate={{ opacity: [1, 0] }}
-        transition={{ duration: 0.6, repeat: Infinity, repeatType: "reverse" }}
-        className="ml-0.5 inline-block w-[2px] bg-primary"
-        style={{ height: "1em", verticalAlign: "text-bottom" }}
+      <span aria-hidden="true">{current.slice(0, length)}</span>
+      <span
+        aria-hidden="true"
+        className="ml-0.5 inline-block w-[2px] animate-pulse bg-primary align-text-bottom"
+        style={{ height: "1em" }}
       />
+      <span className="sr-only">{srText}</span>
     </span>
   )
 }
